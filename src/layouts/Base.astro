@@ -56,6 +56,6 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <script is:inline>
       if (location.hostname.endsWith('translate.goog')) document.documentElement.dir = 'ltr';
     </script>
-    <!-- Cloudflare: lse9 code dyalek hna, w zid is:inline mor <script -->
+    <script is:inline type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ea39d83378b34750ab28f3a9359b52c2"}'></script>
   </body>
 </html>
