@@ -29,6 +29,14 @@ const url = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <header class="sticky top-0 z-10 border-b border-ink/10 bg-white/95">
+<div translate="no" dir="ltr" class="notranslate flex justify-center gap-5 bg-ink py-1.5 text-sm font-bold text-white">
+  <a href={url.href}>العربية</a>
+  <a href={`https://translate.google.com/translate?sl=ar&tl=fr&u=${encodeURIComponent(url.href)}`}>Français</a>
+  <a href={`https://translate.google.com/translate?sl=ar&tl=en&u=${encodeURIComponent(url.href)}`}>English</a>
+</div>
+<script is:inline>
+  if (location.hostname.endsWith('translate.goog')) document.documentElement.dir = 'ltr';
+</script>
       <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
         <a href="/" class="font-display text-2xl font-extrabold text-cobalt">{SITE.name}</a>
         <nav class="flex gap-6 font-bold">
