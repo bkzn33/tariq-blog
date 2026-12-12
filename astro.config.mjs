@@ -3,7 +3,7 @@ import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
-  site: 'https://example.ma', // ضع نطاقك هنا
+ site: 'https://tariqi-blog.netlify.app',
   integrations: [sitemap()],
   vite: { plugins: [tailwindcss()] },
 });
