@@ -1,0 +1,46 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import PostCard from '../components/PostCard.astro';
+import { CATEGORIES } from '../site';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft))
+  .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+<Base>
+  <section class="mx-auto max-w-5xl px-5">
+    <div class="rounded-t-[10rem] rounded-b-3xl bg-cobalt px-6 pb-14 pt-24 text-center text-white">
+      <h1 class="text-4xl font-extrabold leading-relaxed md:text-6xl md:leading-relaxed">كتسنّى النتيجة؟<br />ما توقّفش حياتك.</h1>
+      <p class="mx-auto mt-5 max-w-xl text-xl leading-loose text-white/85">
+        مباريات الوظيفة العمومية، وقلق الانتظار، وأسئلة «البلاصة المضمونة». نهضرو عليها بصراحة وبلا تهويل.
+      </p>
+      <a href="#posts" class="mt-8 inline-block rounded-full bg-saffron px-8 py-3 font-bold text-ink">ابدا القراءة</a>
+    </div>
+  </section>
+
+  <section id="posts" class="mx-auto mt-16 max-w-5xl px-5">
+    <h2 class="text-3xl font-extrabold">آش بغيتي تقرا اليوم؟</h2>
+    <div class="mt-5 flex flex-wrap gap-3" role="group" aria-label="تصفية حسب الصنف">
+      {[['all', 'الكل'], ...Object.entries(CATEGORIES).map(([k, v]) => [k, v.label])].map(([key, label]) => (
+        <button type="button" data-filter={key} aria-pressed={key === 'all' ? 'true' : 'false'}
+          class="cursor-pointer rounded-full border-2 border-ink px-5 py-1.5 font-bold aria-pressed:bg-ink aria-pressed:text-white">{label}</button>
+      ))}
+    </div>
+    <div class="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>
+    <p id="empty" hidden class="mt-8">مازال ما كاين حتى مقال هنا. اختار صنف آخر.</p>
+  </section>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('[data-category]');
+  const empty = document.getElementById('empty')!;
+  buttons.forEach((btn) => btn.addEventListener('click', () => {
+    const f = btn.dataset.filter;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    cards.forEach((c) => (c.hidden = f !== 'all' && c.dataset.category !== f));
+    empty.hidden = [...cards].some((c) => !c.hidden);
+  }));
+</script>

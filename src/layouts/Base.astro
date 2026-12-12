@@ -1,0 +1,41 @@
+---
+import '@fontsource/cairo/arabic-700.css';
+import '@fontsource/cairo/arabic-800.css';
+import '@fontsource/cairo/latin-700.css';
+import '@fontsource/tajawal/arabic-400.css';
+import '@fontsource/tajawal/arabic-500.css';
+import '@fontsource/tajawal/arabic-700.css';
+import '@fontsource/tajawal/latin-400.css';
+import '../styles/global.css';
+import { SITE } from '../site';
+
+const { title, description = SITE.description, type = 'website' } = Astro.props;
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: وظيفة، نفسية، ومجتمع`;
+const url = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="ar-MA" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={url} />
+    <meta property="og:locale" content="ar_MA" />
+  </head>
+  <body>
+    <header class="mx-auto flex max-w-5xl items-center justify-between px-5 py-5">
+      <a href="/" class="font-display text-2xl font-extrabold">{SITE.name}</a>
+      <a href="/#posts" class="font-bold hover:text-cobalt">المقالات</a>
+    </header>
+    <main><slot /></main>
+    <footer class="mt-20 bg-ink px-5 py-10 text-center text-white">
+      <p class="font-display text-xl font-bold">ماشي بوحدك فهاد الطريق.</p>
+      <p class="mt-2 text-white/70">المحتوى للتوعية، ولا يعوّض المختص النفسي أو الإعلانات الرسمية للمباريات.</p>
+    </footer>
+  </body>
+</html>

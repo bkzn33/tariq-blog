@@ -1,0 +1,25 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Tajawal", system-ui, sans-serif;
+  --font-display: "Cairo", system-ui, sans-serif;
+  --color-ink: #16233a;
+  --color-paper: #f5f8f7;
+  --color-cobalt: #1f4fbf;
+  --color-saffron: #f2b705;
+}
+
+body { @apply bg-paper text-ink font-sans antialiased; }
+h1, h2, h3 { @apply font-display; }
+:focus-visible { outline: 3px solid var(--color-saffron); outline-offset: 3px; }
+
+/* قراءة مريحة للمقالات الطويلة */
+.prose-ar { font-size: 1.2rem; line-height: 2.1; max-width: 68ch; }
+.prose-ar > * + * { margin-top: 1.25em; }
+.prose-ar h2 { font-size: 1.6rem; font-weight: 800; line-height: 1.6; margin-top: 2.2em; }
+.prose-ar h3 { font-size: 1.3rem; font-weight: 700; margin-top: 1.8em; }
+.prose-ar ul { list-style: disc; padding-inline-start: 1.5em; }
+.prose-ar ol { list-style: decimal; padding-inline-start: 1.5em; }
+.prose-ar li + li { margin-top: .4em; }
+.prose-ar a { color: var(--color-cobalt); text-decoration: underline; text-underline-offset: 5px; }
+.prose-ar blockquote { border-inline-start: 5px solid var(--color-saffron); padding-inline-start: 1.2em; font-weight: 500; }
