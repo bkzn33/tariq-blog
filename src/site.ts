@@ -3,8 +3,8 @@ export const SITE = {
   description: 'الوظيفة العمومية، الدعم النفسي، وأسئلة الواقع المغربي في مكان واحد.',
 };
 export const CATEGORIES = {
-  jobs: { label: 'وظائف', color: '#1f4fbf' },
-  mind: { label: 'نفسية', color: '#0f6b5c' },
+  jobs: { label: 'وظائف', color: '#1d5a96' },
+  mind: { label: 'نفسية', color: '#0b6e69' },
   society: { label: 'مجتمع', color: '#9a4d12' },
 } as const;
 

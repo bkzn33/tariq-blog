@@ -3,14 +3,14 @@ import { CATEGORIES, formatDate, readingTime } from '../site';
 const { post } = Astro.props;
 const cat = CATEGORIES[post.data.category as keyof typeof CATEGORIES];
 ---
-<article data-category={post.data.category} class="border-t-4 bg-white p-6 rounded-b-2xl" style={`border-color:${cat.color}`}>
-  <p class="text-sm font-bold" style={`color:${cat.color}`}>{cat.label}</p>
-  <h3 class="mt-2 text-xl font-bold leading-relaxed">
-    <a href={`/blog/${post.id}/`} class="hover:underline underline-offset-8">{post.data.title}</a>
-  </h3>
-  <p class="mt-3 leading-loose text-ink/75">{post.data.description}</p>
-  <p class="mt-4 flex justify-between gap-3 text-sm text-ink/60">
-    <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-    <span>{readingTime(post.body)}</span>
+<article data-category={post.data.category} class="border-b border-ink/10 py-8 md:grid md:grid-cols-[10rem_1fr] md:gap-8">
+  <p class="text-sm text-ink/60">
+    <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time><br />
+    {readingTime(post.body)}
   </p>
+  <div>
+    <p class="text-sm font-bold" style={`color:${cat.color}`}>{cat.label}</p>
+    <h3 class="mt-1 text-2xl font-bold leading-relaxed"><a href={`/blog/${post.id}/`} class="hover:text-cobalt">{post.data.title}</a></h3>
+    <p class="mt-2 max-w-2xl text-lg leading-loose text-ink/70">{post.data.description}</p>
+  </div>
 </article>

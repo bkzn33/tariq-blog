@@ -3,10 +3,10 @@
 @theme {
   --font-sans: "Tajawal", system-ui, sans-serif;
   --font-display: "Cairo", system-ui, sans-serif;
-  --color-ink: #16233a;
-  --color-paper: #f5f8f7;
-  --color-cobalt: #1f4fbf;
-  --color-saffron: #f2b705;
+  --color-ink: #102a2e;
+  --color-paper: #ffffff;
+  --color-cobalt: #0b6e69;
+  --color-saffron: #e8a33d;
 }
 
 body { @apply bg-paper text-ink font-sans antialiased; }

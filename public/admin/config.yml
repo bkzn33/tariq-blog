@@ -1,0 +1,32 @@
+backend:
+  name: github
+  repo: bkzn33/tariq-blog
+  branch: main
+  auth_methods: [token]
+media_folder: public/uploads
+public_folder: /uploads
+collections:
+  - name: blog
+    label: المقالات
+    label_singular: مقال
+    folder: src/content/blog
+    create: true
+    extension: md
+    fields:
+      - { name: title, label: العنوان }
+      - { name: description, label: وصف قصير, widget: text }
+      - { name: date, label: التاريخ, widget: datetime, format: YYYY-MM-DD, time_format: false }
+      - { name: category, label: الصنف, widget: select, options: [{ label: وظائف, value: jobs }, { label: نفسية, value: mind }, { label: مجتمع, value: society }] }
+      - { name: tags, label: الوسوم, widget: list, required: false }
+      - { name: image, label: صورة الغلاف, widget: image, required: false }
+      - { name: draft, label: مسودة (ما تنشرش), widget: boolean, default: false }
+      - { name: body, label: النص, widget: markdown }
+  - name: pages
+    label: الصفحات
+    files:
+      - name: about
+        label: من أنا
+        file: src/data/about.md
+        fields:
+          - { name: title, label: العنوان }
+          - { name: body, label: النص, widget: markdown }

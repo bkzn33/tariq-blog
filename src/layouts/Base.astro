@@ -28,9 +28,15 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:locale" content="ar_MA" />
   </head>
   <body>
-    <header class="mx-auto flex max-w-5xl items-center justify-between px-5 py-5">
-      <a href="/" class="font-display text-2xl font-extrabold">{SITE.name}</a>
-      <a href="/#posts" class="font-bold hover:text-cobalt">المقالات</a>
+    <header class="sticky top-0 z-10 border-b border-ink/10 bg-white/95">
+      <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
+        <a href="/" class="font-display text-2xl font-extrabold text-cobalt">{SITE.name}</a>
+        <nav class="flex gap-6 font-bold">
+          <a href="/" class="hover:text-cobalt">الرئيسية</a>
+          <a href="/#posts" class="hover:text-cobalt">المقالات</a>
+          <a href="/about/" class="hover:text-cobalt">من أنا</a>
+        </nav>
+      </div>
     </header>
     <main><slot /></main>
     <footer class="mt-20 bg-ink px-5 py-10 text-center text-white">
