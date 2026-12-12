@@ -16,7 +16,6 @@ const url = new URL(Astro.url.pathname, Astro.site);
 <!doctype html>
 <html lang="ar-MA" dir="rtl">
   <head>
-<script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5750408526327857" crossorigin="anonymous"></script>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{fullTitle}</title>
@@ -27,17 +26,15 @@ const url = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:type" content={type} />
     <meta property="og:url" content={url} />
     <meta property="og:locale" content="ar_MA" />
+    <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5750408526327857" crossorigin="anonymous"></script>
   </head>
   <body>
     <header class="sticky top-0 z-10 border-b border-ink/10 bg-white/95">
-<div translate="no" dir="ltr" class="notranslate flex justify-center gap-5 bg-ink py-1.5 text-sm font-bold text-white">
-  <a href={url.href}>العربية</a>
-  <a href={`https://translate.google.com/translate?sl=ar&tl=fr&u=${encodeURIComponent(url.href)}`}>Français</a>
-  <a href={`https://translate.google.com/translate?sl=ar&tl=en&u=${encodeURIComponent(url.href)}`}>English</a>
-</div>
-<script is:inline>
-  if (location.hostname.endsWith('translate.goog')) document.documentElement.dir = 'ltr';
-</script>
+      <div translate="no" dir="ltr" class="notranslate flex justify-center gap-5 bg-ink py-1.5 text-sm font-bold text-white">
+        <a href={url.href}>العربية</a>
+        <a href={`https://translate.google.com/translate?sl=ar&tl=fr&u=${encodeURIComponent(url.href)}`}>Français</a>
+        <a href={`https://translate.google.com/translate?sl=ar&tl=en&u=${encodeURIComponent(url.href)}`}>English</a>
+      </div>
       <div class="mx-auto flex max-w-6xl items-center justify-between px-5 py-4">
         <a href="/" class="font-display text-2xl font-extrabold text-cobalt">{SITE.name}</a>
         <nav class="flex gap-6 font-bold">
@@ -47,11 +44,18 @@ const url = new URL(Astro.url.pathname, Astro.site);
         </nav>
       </div>
     </header>
+
     <main><slot /></main>
+
     <footer class="mt-20 bg-ink px-5 py-10 text-center text-white">
       <p class="font-display text-xl font-bold">ماشي بوحدك فهاد الطريق.</p>
       <p class="mt-2 text-white/70">المحتوى للتوعية، ولا يعوّض المختص النفسي أو الإعلانات الرسمية للمباريات.</p>
-<a href="/privacy/" class="mt-4 inline-block underline">سياسة الخصوصية</a>
+      <a href="/privacy/" class="mt-4 inline-block underline">سياسة الخصوصية</a>
     </footer>
+
+    <script is:inline>
+      if (location.hostname.endsWith('translate.goog')) document.documentElement.dir = 'ltr';
+    </script>
+    <!-- Cloudflare: lse9 code dyalek hna, w zid is:inline mor <script -->
   </body>
 </html>
